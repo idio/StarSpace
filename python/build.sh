@@ -16,8 +16,8 @@ mkdir lib
 cp ../libstarspace.a ./lib
 mkdir build
 cd build
-conan install ..
-cmake .. -DCMAKE_BUILD_TYPE=Release
+conan install .. --output-folder=. --build=missing
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=conan_toolchain.cmake
 cmake --build .
 cd -
 

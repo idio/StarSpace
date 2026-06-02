@@ -3,8 +3,7 @@ cmake_minimum_required(VERSION 2.8)
 project(starspace)
 
 
-include(${CMAKE_BINARY_DIR}/conanbuildinfo.cmake)
-include_directories(SYSTEM ${CONAN_INCLUDE_DIRS} ../src ../src/utils /usr/local/bin/boost_1_63_0/)
+include_directories(SYSTEM ../src ../src/utils /usr/local/bin/boost_1_63_0/)
 link_directories(${CMAKE_BINARY_DIR}/../lib)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
@@ -25,7 +24,7 @@ endif()
 string(TOUPPER "${CMAKE_BUILD_TYPE}" U_CMAKE_BUILD_TYPE)
 
 # Try to autodetect Python (can be overridden manually if needed)
-set(Python_ADDITIONAL_VERSIONS 3.4 3.5 3.6 3.7)
+set(Python_ADDITIONAL_VERSIONS 3.4 3.5 3.6 3.7 3.8 3.9 3.10 3.11 3.12 3.13)
 if (NOT ${EXAMPLE_PYTHON_VERSION} STREQUAL "")
   find_package(PythonLibs ${EXAMPLE_PYTHON_VERSION} EXACT)
   if (NOT PythonLibs_FOUND)
