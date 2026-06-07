@@ -69,8 +69,8 @@ endif()
 # Include path for Python header files
 include_directories(${PYTHON_INCLUDE_DIR})
 
-# Include path for pybind11 header files -- this may need to be changed depending on your setup
-include_directories(${PROJECT_SOURCE_DIR}/pybind11/include)
+# Find pybind11 via Conan-generated CMakeDeps
+find_package(pybind11 REQUIRED)
 
 # Create the binding library
 add_library(starwrap SHARED
@@ -81,8 +81,7 @@ add_library(starwrap SHARED
 # Don't add a 'lib' prefix to the shared library
 set_target_properties(starwrap PROPERTIES PREFIX "")
 
-# Link against the Python shared library
-target_link_libraries(starwrap starspace)
+target_link_libraries(starwrap starspace pybind11::headers)
 
 if (WIN32)
   if (MSVC)
